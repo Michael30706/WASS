@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Scan Results</title>
+    <style>
+        body {
+            background-color: #1e1e1e;
+            color: #f5f5f5;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ff6600;
+            margin-bottom: 40px;
+        }
+
+        .report-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: #2a2a2a;
+            border-left: 5px solid #ff6600;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(255, 102, 0, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .url {
+            color: #ffa94d;
+            word-break: break-all;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .type {
+            background-color: #ff6600;
+            color: #1e1e1e;
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .timestamp {
+            font-size: 0.85em;
+            color: #cccccc;
+            margin-bottom: 15px;
+        }
+
+        .payloads {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .payloads li {
+            background-color: #3a3a3a;
+            margin-bottom: 8px;
+            padding: 8px 12px;
+            border-radius: 5px;
+            color: #ffdfb3;
+            word-break: break-word;
+            font-family: monospace;
+        }
+
+        .footer {
+            text-align: center;
+            color: #777;
+            margin-top: 40px;
+            font-size: 0.9em;
+        }
+
+        a {
+            color: #ff6600;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+
+<body>
+    <h1>🛡️ Scan Results</h1>
+
+    {% if report %}
+        <div class="report-container">
+            {% for entry in report %}
+                <div class="card">
+                    <div class="url">{{ entry.url }}</div>
+                    <div class="type">{{ entry.injection_type }}</div>
+                    <div class="timestamp">🕒 {{ entry.timestamp }}</div>
+                    <h4>Payloads Collection Used:</h4>
+                    <ul class="payloads">
+                        {% for payload in entry.injection %}
+                            <li>{{ payload }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p style="text-align: center;">No results available or report not found.</p>
+    {% endif %}
+
+    <div class="footer">
+        &copy; 2025 Web Security Scanner | <a href="/">Run Another Scan</a>
+    </div>
+</body>
+
+</html>
